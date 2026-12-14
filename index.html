@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="เว็บแอปพลิเคชันจำลองแผนที่ภูมิประเทศและแผนที่ธรณีวิทยา 2D/3D แบบมีปฏิสัมพันธ์ สำหรับการเรียนรู้โดยใช้ปัญหาเป็นฐาน (PBL) ชั้น ม.4 โรงเรียนอิสลามบาเจาะวิทยา จังหวัดยะลา"
+    />
+    <title>แผนที่ภูมิประเทศและธรณีวิทยา 2D/3D — ม.4 รร.อิสลามบาเจาะวิทยา จ.ยะลา</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f5c5c'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Cpath d='M16 6l3.5 10h-7L16 6z' fill='%23ffffff'/%3E%3Cpath d='M16 26l3.5-10h-7L16 26z' fill='%23ffffff' opacity='0.38'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%230f5c5c' stroke='%23ffffff' stroke-width='1.5'/%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./index-BXVmCOTF.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-CmYEDRJn.css">
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Top Academic Cartography Header -->
+      <header class="topbar" role="banner">
+        <div class="topbar-brand">
+          <div class="brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+              <circle cx="14" cy="14" r="11.5" stroke="currentColor" stroke-width="1.8" />
+              <path d="M14 4.5L17.4 14L14 23.5L10.6 14L14 4.5Z" fill="currentColor" opacity="0.2" />
+              <path d="M14 4.5L17.4 14H10.6L14 4.5Z" fill="currentColor" />
+              <circle cx="14" cy="14" r="2" fill="#ffffff" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 class="app-title">แผนที่ภูมิประเทศและธรณีวิทยา 2D/3D</h1>
+            <p class="app-subtitle">โลก ดาราศาสตร์ และอวกาศ ม.4 • รร.อิสลามบาเจาะวิทยา จ.ยะลา</p>
+          </div>
+        </div>
+
+        <nav class="mission-tabs" role="tablist" aria-label="เลือกโหมดและภารกิจการเรียนรู้">
+          <button
+            type="button"
+            class="mission-tab is-active"
+            role="tab"
+            aria-selected="true"
+            data-mission="explore"
+          >
+            <span class="tab-dot tab-dot--explore" aria-hidden="true"></span>
+            <span>สำรวจอิสระ</span>
+          </button>
+          <button
+            type="button"
+            class="mission-tab"
+            role="tab"
+            aria-selected="false"
+            data-mission="mission1"
+          >
+            <span class="tab-dot tab-dot--m1" aria-hidden="true"></span>
+            <span>ภารกิจ 1: อพยพ</span>
+          </button>
+          <button
+            type="button"
+            class="mission-tab"
+            role="tab"
+            aria-selected="false"
+            data-mission="mission2"
+          >
+            <span class="tab-dot tab-dot--m2" aria-hidden="true"></span>
+            <span>ภารกิจ 2: ฝาย &amp; ธรณีฯ</span>
+          </button>
+          <button
+            type="button"
+            class="mission-tab"
+            role="tab"
+            aria-selected="false"
+            data-mission="mission3"
+          >
+            <span class="tab-dot tab-dot--m3" aria-hidden="true"></span>
+            <span>ภารกิจ 3: ชุมชน &amp; ทรัพยากร</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="segmented-control" role="group" aria-label="รูปแบบมุมมองแผนที่">
+            <button type="button" class="seg-btn" data-view="2d" aria-pressed="false">2D</button>
+            <button type="button" class="seg-btn is-active" data-view="split" aria-pressed="true">2D+3D</button>
+            <button type="button" class="seg-btn" data-view="3d" aria-pressed="false">3D</button>
+          </div>
+
+          <button
+            type="button"
+            id="btn-open-worksheet"
+            class="action-btn action-btn--primary"
+            title="สรุปและส่งออกใบกิจกรรมระหว่างเรียน E1"
+          >
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+              <path d="M5 3.5h7.5L16 7v9.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-12a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M12 3.5V7h3.5M7 10.5h6M7 13.5h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span>ใบกิจกรรม E₁</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-open-help"
+            class="action-btn"
+            aria-label="เปิดคู่มือการใช้งานและหลักการอ่านแผนที่"
+          >
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6" />
+              <path d="M7.8 7.8a2.3 2.3 0 0 1 4.4.7c0 1.3-1.4 1.8-1.9 2.3-.2.2-.3.5-.3.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              <circle cx="10" cy="14.5" r="0.9" fill="currentColor" />
+            </svg>
+            <span class="hide-on-compact">คู่มือ</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-toggle-sidebar"
+            class="action-btn action-btn--drawer-toggle"
+            aria-controls="inspector-sidebar"
+            aria-expanded="false"
+            aria-label="เปิดหรือปิดแผงภารกิจและชั้นข้อมูล"
+          >
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+              <rect x="2.5" y="3.5" width="15" height="13" rx="2" stroke="currentColor" stroke-width="1.6" />
+              <path d="M12.5 3.5v13" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+            <span>แผงภารกิจ</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Split Workspace -->
+      <div class="workspace-body">
+        <main class="map-column" id="map-column">
+          <!-- Map Interactive Tool Ribbon -->
+          <div class="tool-ribbon" role="toolbar" aria-label="เครื่องมือโต้ตอบบนแผนที่">
+            <div class="tool-group">
+              <button type="button" class="tool-btn is-active" data-tool="inspect" aria-pressed="true">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M10 2.5v3M10 14.5v3M2.5 10h3M14.5 10h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <span>สำรวจจุด</span>
+              </button>
+              <button type="button" class="tool-btn" data-tool="transect" aria-pressed="false">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                  <path d="M4 15L16 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  <circle cx="4" cy="15" r="2.2" fill="currentColor" />
+                  <circle cx="16" cy="5" r="2.2" fill="currentColor" />
+                </svg>
+                <span>ลากตัดขวาง A–B</span>
+              </button>
+              <button type="button" class="tool-btn" data-tool="route" aria-pressed="false">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                  <path d="M4 15.5c2-4 5-2 7-6s3-4.5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  <circle cx="4" cy="15.5" r="2" fill="currentColor" />
+                  <circle cx="16" cy="4.5" r="2" fill="currentColor" />
+                </svg>
+                <span>วาดเส้นทาง</span>
+              </button>
+              <button type="button" class="tool-btn" data-tool="water_drop" aria-pressed="false">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                  <path d="M10 3.2C7.5 6.8 5.2 9.8 5.2 12.6a4.8 4.8 0 0 0 9.6 0c0-2.8-2.3-5.8-4.8-9.4Z" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+                <span>หยดน้ำ</span>
+              </button>
+              <button type="button" class="tool-btn" data-tool="pick_site" aria-pressed="false">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                  <path d="M10 17s5.5-4.7 5.5-9a5.5 5.5 0 1 0-11 0c0 4.3 5.5 9 5.5 9Z" stroke="currentColor" stroke-width="1.6" />
+                  <circle cx="10" cy="8" r="2" fill="currentColor" />
+                </svg>
+                <span>เลือกตำแหน่ง</span>
+              </button>
+            </div>
+
+            <div class="tool-utilities">
+              <button
+                type="button"
+                id="btn-quick-geo"
+                class="util-chip"
+                aria-pressed="false"
+                title="เปิดหรือปิดชั้นข้อมูลแผนที่ธรณีวิทยา"
+              >
+                <span>ชั้นหินธรณีฯ</span>
+              </button>
+              <button
+                type="button"
+                id="btn-clear-water"
+                class="util-chip"
+                title="ล้างเส้นทางหยดน้ำทั้งหมด"
+              >
+                <span>ล้างหยดน้ำ</span>
+              </button>
+              <button
+                type="button"
+                id="btn-reset-3d"
+                class="util-chip"
+                title="รีเซ็ตมุมกล้อง 3 มิติ"
+              >
+                <span>รีเซ็ต 3D</span>
+              </button>
+              <div class="live-telemetry" id="live-telemetry" aria-live="polite">
+                <span>แตะแผนที่เพื่อสำรวจระดับความสูงและชั้นหิน</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2D & 3D Interactive Map Stage -->
+          <section class="viewport-stage" id="viewport-stage" data-view-mode="split" aria-label="พื้นที่แสดงแผนที่ 2 มิติ และ 3 มิติ">
+            <div class="map-pane pane-2d" id="pane-2d">
+              <div class="pane-header">
+                <span class="pane-title">แผนที่ภูมิประเทศ 2 มิติ</span>
+                <span class="pane-badge" id="badge-2d-meta">ช่วงชั้น 20 ม. • 1:50,000</span>
+              </div>
+              <div class="canvas-host" id="topo2d-container"></div>
+            </div>
+
+            <div class="map-pane pane-3d" id="pane-3d">
+              <div class="pane-header">
+                <span class="pane-title">แบบจำลองภูมิประเทศ 3 มิติ</span>
+                <span class="pane-badge" id="badge-3d-ve">ขยายแกนตั้ง 1.8×</span>
+              </div>
+              <div class="canvas-host" id="topo3d-container"></div>
+            </div>
+          </section>
+
+          <!-- Collapsible Bottom Graph Drawer -->
+          <section class="chart-drawer" id="chart-drawer" data-collapsed="false" aria-label="แผงกราฟภาพตัดขวาง">
+            <div class="chart-drawer-header">
+              <div class="chart-tabs" role="tablist" aria-label="เลือกชนิดภาพตัดขวาง">
+                <button
+                  type="button"
+                  class="chart-tab is-active"
+                  role="tab"
+                  aria-selected="true"
+                  data-chart-tab="profile"
+                >
+                  กราฟภาพตัดขวางภูมิประเทศและความลาดชัน
+                </button>
+                <button
+                  type="button"
+                  class="chart-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-chart-tab="subsurface"
+                >
+                  ภาพตัดขวางชั้นหินใต้ดินธรณีวิทยา (A–A')
+                </button>
+              </div>
+              <div class="chart-drawer-actions">
+                <span class="chart-hint" id="chart-context-hint">แนวตัดขวาง A–B (ลากจุด A หรือ B บนแผนที่ 2D เพื่อเปลี่ยนแนว)</span>
+                <button
+                  type="button"
+                  id="btn-collapse-chart"
+                  class="icon-btn"
+                  aria-expanded="true"
+                  aria-label="ย่อหรือขยายแผงกราฟภาพตัดขวาง"
+                >
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                    <path d="M5.5 8L10 12.5L14.5 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="chart-drawer-body" id="chart-drawer-body">
+              <div id="profile-chart-container" class="chart-panel is-active"></div>
+              <div id="geo-cross-section-container" class="chart-panel"></div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Right Sidebar: PBL Missions, Layers, Point Inspector -->
+        <aside class="inspector-sidebar" id="inspector-sidebar" aria-label="แผงภารกิจและชั้นข้อมูลแผนที่">
+          <div class="sidebar-top">
+            <div class="sidebar-tabs" role="tablist" aria-label="สลับแท็บแผงด้านข้าง">
+              <button
+                type="button"
+                class="sidebar-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-sidebar-tab="pbl"
+              >
+                ภารกิจ PBL
+              </button>
+              <button
+                type="button"
+                class="sidebar-tab"
+                role="tab"
+                aria-selected="false"
+                data-sidebar-tab="layers"
+              >
+                ชั้นข้อมูล
+              </button>
+              <button
+                type="button"
+                class="sidebar-tab"
+                role="tab"
+                aria-selected="false"
+                data-sidebar-tab="inspect"
+              >
+                จุดสำรวจ
+              </button>
+            </div>
+            <button
+              type="button"
+              id="btn-close-sidebar"
+              class="icon-btn sidebar-close-btn"
+              aria-label="ปิดแผงด้านข้าง"
+            >
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="sidebar-content">
+            <!-- Panel 1: PBL Missions -->
+            <div id="tab-panel-pbl" class="sidebar-panel is-active"></div>
+
+            <!-- Panel 2: Map Layers & DMR Legend -->
+            <div id="tab-panel-layers" class="sidebar-panel">
+              <section class="control-card">
+                <h2 class="section-heading">ชั้นข้อมูลภูมิประเทศ (Topography)</h2>
+                <div class="control-row">
+                  <span class="control-label">ช่วงชั้นความสูง (Contour Interval)</span>
+                  <div class="segmented-control segmented-control--sm" role="group" aria-label="เลือกช่วงชั้นความสูง">
+                    <button type="button" class="seg-btn" data-contour="10" aria-pressed="false">10 ม.</button>
+                    <button type="button" class="seg-btn is-active" data-contour="20" aria-pressed="true">20 ม.</button>
+                  </div>
+                </div>
+
+                <label class="toggle-row">
+                  <input type="checkbox" id="toggle-contour-labels" checked />
+                  <span>แสดงตัวเลขกำกับเส้นชั้นความสูง</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="toggle-hydrology" checked />
+                  <span>แสดงลำน้ำและทิศทางการไหล</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="toggle-landforms" checked />
+                  <span>แสดงแนวสันเขา / สันปันน้ำ</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="toggle-landmarks" checked />
+                  <span>แสดงหมุดสถานที่สำคัญ จ.ยะลา</span>
+                </label>
+
+                <div class="slider-block">
+                  <div class="slider-header">
+                    <label for="slider-ve">ความสูงเกินจริง 3D (Vertical Exaggeration)</label>
+                    <output id="output-ve" for="slider-ve">1.8×</output>
+                  </div>
+                  <input
+                    type="range"
+                    id="slider-ve"
+                    min="1"
+                    max="3"
+                    step="0.2"
+                    value="1.8"
+                  />
+                </div>
+              </section>
+
+              <section class="control-card">
+                <h2 class="section-heading">ชั้นข้อมูลธรณีวิทยา (มาตรฐาน สสวท. หน้า 79 / ทธ.)</h2>
+                <label class="toggle-row">
+                  <input type="checkbox" id="toggle-geology" />
+                  <span>เปิดชั้นข้อมูลหน่วยหินธรณีวิทยา</span>
+                </label>
+
+                <div class="slider-block">
+                  <div class="slider-header">
+                    <label for="slider-geo-opacity">ความทึบแสงชั้นหินธรณีวิทยา</label>
+                    <output id="output-geo-opacity" for="slider-geo-opacity">65%</output>
+                  </div>
+                  <input
+                    type="range"
+                    id="slider-geo-opacity"
+                    min="0.15"
+                    max="1"
+                    step="0.05"
+                    value="0.65"
+                  />
+                </div>
+
+                <label class="toggle-row">
+                  <input type="checkbox" id="toggle-faults" checked />
+                  <span>แสดงรอยเลื่อนและรอยคดโค้ง (Fault &amp; Fold)</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="toggle-strike-dip" />
+                  <span>แสดงสัญลักษณ์แนววางตัวและมุมเอียงชั้นหิน (Strike &amp; Dip)</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="toggle-landslide-risk" />
+                  <span>แสดงแผนที่ระดับความเสี่ยงดินถล่ม</span>
+                </label>
+              </section>
+
+              <section class="control-card">
+                <h2 class="section-heading">คำอธิบายสัญลักษณ์ธรณีวิทยา (สสวท. หน้า 79 / ทธ.)</h2>
+                <div id="geo-legend-container" class="geo-legend-host"></div>
+              </section>
+            </div>
+
+            <!-- Panel 3: Live Point Inspector -->
+            <div id="tab-panel-inspect" class="sidebar-panel">
+              <div class="inspect-intro-note">
+                ใช้เครื่องมือ <strong>สำรวจจุด</strong> แล้วแตะตำแหน่งใดก็ได้บนแผนที่ 2D หรือ 3D เพื่ออ่านระดับความสูง ความลาดชัน ชนิดหิน อายุหิน และความเสี่ยงภัยพิบัติ
+              </div>
+              <div id="point-inspector-container" class="point-inspector-host"></div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+      </div>
+    </div>
+
+    <!-- Native Modal 1: คู่มือการใช้งานและหลักการอ่านแผนที่ -->
+    <dialog id="help-dialog" class="app-dialog" closedby="any" aria-labelledby="help-dialog-title">
+      <div class="dialog-shell">
+        <header class="dialog-header">
+          <div>
+            <h2 id="help-dialog-title">คู่มือการใช้งานและหลักการอ่านแผนที่</h2>
+            <p class="dialog-subtitle">กรอบทักษะการคิดเชิงพื้นที่ (NRC, 2006) • แผนที่ภูมิประเทศและธรณีวิทยา ม.4</p>
+          </div>
+          <form method="dialog">
+            <button type="submit" class="icon-btn" aria-label="ปิดหน้าต่างคู่มือ">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </button>
+          </form>
+        </header>
+
+        <div class="dialog-body">
+          <section class="guide-block">
+            <h3>1. การควบคุมบน iPad และคอมพิวเตอร์</h3>
+            <ul class="guide-list">
+              <li><strong>แผนที่ 2 มิติ (2D):</strong> แตะเพื่อสำรวจจุดความสูงและชนิดหิน, ลากจุด <strong>A</strong> หรือ <strong>B</strong> เพื่อดูภาพตัดขวาง, แตะหลายจุดเพื่อวาดเส้นทางอพยพ หรือแตะเพื่อปล่อยหยดน้ำจำลอง</li>
+              <li><strong>แบบจำลอง 3 มิติ (3D):</strong> ใช้ <strong>1 นิ้วลาก</strong> (หรือคลิกซ้ายลาก) เพื่อหมุนมุมมอง, ใช้ <strong>2 นิ้วถ่าง/หุบ</strong> (หรือสกรอลล์เมาส์) เพื่อซูมเข้า–ออก, และแตะสั้น ๆ เพื่อสำรวจจุด</li>
+              <li><strong>เชื่อมโยงกับกราฟภาพตัดขวาง:</strong> เลื่อนนิ้วหรือเมาส์บนกราฟด้านล่างเพื่อดูตำแหน่งตรงกันทั้งบนแผนที่ 2D และ 3D แบบเรียลไทม์</li>
+            </ul>
+          </section>
+
+          <section class="guide-block">
+            <h3>2. หลักการอ่านแผนที่ภูมิประเทศ (มาตราส่วนจำลอง 1:50,000 • สสวท. บทที่ 6)</h3>
+            <div class="guide-grid">
+              <article class="guide-card">
+                <h4>ความถี่ของเส้นชั้นความสูง</h4>
+                <p>เส้นชั้นความสูง <strong>ชิด/ถี่มาก</strong> แสดงถึงพื้นที่ลาดชันสูงหรือหน้าผา ส่วนเส้นที่ <strong>ห่างกัน</strong> แสดงถึงพื้นที่ลาดน้อยหรือที่ราบ</p>
+              </article>
+              <article class="guide-card">
+                <h4>กฎรูปตัว V ของร่องน้ำ (Rule of V's)</h4>
+                <p>เมื่อเส้นชั้นความสูงตัดผ่านหุบเขาหรือลำน้ำ จะโค้งเป็นรูปตัว V โดย<strong>ปลายแหลมชี้ขึ้นสู่ต้นน้ำ (ที่สูงกว่า)</strong> และน้ำไหลลงสู่ด้านเปิดของตัว V</p>
+              </article>
+              <article class="guide-card">
+                <h4>ทิศทางการไหลของน้ำ</h4>
+                <p>น้ำผิวดินไหลจากที่สูงลงสู่ที่ต่ำในทิศทาง <strong>ตั้งฉากกับเส้นชั้นความสูง</strong> และไหลรวมกันตามร่องน้ำ/หุบเขา</p>
+              </article>
+              <article class="guide-card">
+                <h4>ภาคตัดขวางภูมิประเทศ (Profile)</h4>
+                <p>คือภาพด้านข้างตามแนวเส้น A–B ที่แปลงข้อมูลความสูง 2 มิติให้เห็นสันเขา หุบเขา และความลาดชันได้ชัดเจน</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="guide-block">
+            <h3>3. หลักการอ่านแผนที่ธรณีวิทยา (โทนสีมาตรฐาน สสวท. หน้า 79 / กรมทรัพยากรธรณี)</h3>
+            <ul class="guide-list">
+              <li><strong>รหัสอายุหินและโทนสีมาตรฐาน สสวท. หน้า 79:</strong> <code>Q/Qa</code> สีเหลืองอ่อน (ตะกอนน้ำพายุคควอเทอร์นารี), <code>Tr/Trgr</code> สีม่วงพร้อมสัญลักษณ์ <code>+</code> (หินแกรนิตยุคไทรแอสซิก), <code>P</code> สีส้ม (หินปูนยุคเพอร์เมียน — แหล่งทรัพยากรหินปูนเด่นใน จ.ยะลา), <code>C/CP</code> สีเทาอมฟ้า (หินดินดาน/ทราย/โคลน), และ <code>S/D (SD)</code> สีชมพูอมเทา (หินแปรฟิลไลต์–ควอร์ตไซต์)</li>
+              <li><strong>กฎการลำดับชั้นหินและการตัดผ่าน:</strong> ชั้นหินด้านล่างมีอายุ<strong>แก่กว่า</strong>ด้านบน (<code>SD</code> &gt; <code>CP</code> &gt; <code>P</code>) ส่วนหินแกรนิตแทรกซอน (<code>Trgr</code>) และรอยเลื่อนที่ตัดผ่านมีอายุ<strong>อ่อนกว่า</strong>ชั้นหินที่ถูกตัด</li>
+              <li><strong>โครงสร้างรอยเลื่อนและรอยคดโค้ง (Fault &amp; Fold):</strong> เส้นรอยเลื่อนแสดงการเคลื่อนตัวของมวลหิน ส่วนแนวรอยคดโค้งประทุนคว่ำ (<code>←|→</code>) และประทุนหงาย (<code>→|←</code>) แสดงการโก่งตัวของชั้นหินใต้ดิน</li>
+              <li><strong>การประยุกต์ใช้ประโยชน์พื้นที่และเฝ้าระวังภัย:</strong> หลีกเลี่ยงตั้งชุมชนบนลาดชันหินแกรนิตผุ (<code>Trgr</code>), แนวรอยเลื่อน/หินดินดาน (<code>CP</code>), หรือชิดเชิงผาหินปูน (<code>P</code> เสี่ยงหินร่วง/หลุมยุบ แต่พัฒนาเป็นแหล่งทรัพยากรหินที่มีแนวกันชนได้) และเลือกเนินตะพักลาดน้อย (<code>SD</code>) สำหรับตั้งชุมชน</li>
+            </ul>
+          </section>
+        </div>
+
+        <footer class="dialog-footer">
+          <form method="dialog">
+            <button type="submit" class="action-btn action-btn--primary">เข้าใจแล้ว เริ่มสำรวจแผนที่</button>
+          </form>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- Native Modal 2: สรุปผลใบกิจกรรมระหว่างเรียน E1 (Printable & Copyable) -->
+    <dialog id="worksheet-dialog" class="app-dialog app-dialog--wide" closedby="any" aria-labelledby="worksheet-dialog-title">
+      <div class="dialog-shell">
+        <header class="dialog-header">
+          <div>
+            <h2 id="worksheet-dialog-title">สรุปผลใบกิจกรรมระหว่างเรียน (E₁)</h2>
+            <p class="dialog-subtitle">ชุดกิจกรรมการเรียนรู้ PBL เรื่อง แผนที่ภูมิประเทศและแผนที่ธรณีวิทยา ม.4 (ไม่ต้องเข้าสู่ระบบ)</p>
+          </div>
+          <form method="dialog">
+            <button type="submit" class="icon-btn" aria-label="ปิดหน้าต่างใบกิจกรรม">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </button>
+          </form>
+        </header>
+
+        <div class="dialog-body">
+          <section class="student-meta-grid" aria-label="ข้อมูลนักเรียนสำหรับบันทึกใบกิจกรรม">
+            <label class="field-group">
+              <span>ชื่อ–สกุลนักเรียน / สมาชิกกลุ่ม</span>
+              <input type="text" id="student-name" placeholder="เช่น ด.ช./นาย/น.ส. ..." autocomplete="off" />
+            </label>
+            <label class="field-group">
+              <span>ชั้น / ห้อง</span>
+              <input type="text" id="student-class" value="ม.4/" autocomplete="off" />
+            </label>
+            <label class="field-group">
+              <span>เลขที่</span>
+              <input type="text" id="student-no" placeholder="เช่น 12" autocomplete="off" />
+            </label>
+            <label class="field-group">
+              <span>กลุ่มที่</span>
+              <input type="text" id="student-group" placeholder="เช่น กลุ่ม 2" autocomplete="off" />
+            </label>
+          </section>
+
+          <section class="worksheet-preview-card">
+            <div class="worksheet-preview-head">
+              <h3>รายงานผลการวิเคราะห์และให้เหตุผลเชิงพื้นที่</h3>
+              <span class="copy-status" id="worksheet-copy-status" aria-live="polite"></span>
+            </div>
+            <pre id="worksheet-report-preview" class="worksheet-pre"></pre>
+          </section>
+        </div>
+
+        <footer class="dialog-footer dialog-footer--spread">
+          <div class="dialog-footer-left">
+            <button type="button" id="btn-copy-worksheet" class="action-btn action-btn--primary">
+              คัดลอกข้อความสรุป
+            </button>
+            <button type="button" id="btn-print-worksheet" class="action-btn">
+              พิมพ์ / บันทึก PDF
+            </button>
+          </div>
+          <form method="dialog">
+            <button type="submit" class="action-btn">ปิดหน้าต่าง</button>
+          </form>
+        </footer>
+      </div>
+    </dialog>
+
+  </body>
+</html>
