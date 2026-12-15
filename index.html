@@ -20,8 +20,8 @@
       href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./index-BjE5RtIK.js"></script>
-    <link rel="stylesheet" crossorigin href="./index-BIcwA1cg.css">
+    <script type="module" crossorigin src="./index-CUxd88gP.js"></script>
+    <link rel="stylesheet" crossorigin href="./index-BUw23sWG.css">
   </head>
   <body>
     <div id="app-status-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -314,16 +314,79 @@
               <button type="button" id="btn-tool-inline-action" class="tool-pill-action" hidden></button>
             </div>
 
-            <!-- Teacher Presentation Mode Floating Control Bar (One-Click Exit) -->
+            <!-- Teacher Presentation Mode Floating Deck Bar (Projector-Optimized) -->
             <div
               id="presentation-exit-bar"
               class="presentation-exit-bar"
               role="region"
-              aria-label="แถบควบคุมโหมดนำเสนอ"
+              aria-label="แถบควบคุมโหมดนำเสนอสำหรับครูผู้สอน"
               hidden
             >
-              <span class="presentation-live-dot" aria-hidden="true"></span>
-              <span id="presentation-lesson-label" class="presentation-lesson-label">โหมดนำเสนอ</span>
+              <div class="pres-group pres-group--lesson">
+                <span class="presentation-live-dot" aria-hidden="true"></span>
+                <button
+                  type="button"
+                  id="btn-pres-lesson-prev"
+                  class="pres-icon-btn"
+                  title="แผนการสอนก่อนหน้า"
+                  aria-label="แผนการสอนก่อนหน้า"
+                >
+                  ‹
+                </button>
+                <span id="presentation-lesson-label" class="presentation-lesson-label">โหมดนำเสนอ</span>
+                <button
+                  type="button"
+                  id="btn-pres-lesson-next"
+                  class="pres-icon-btn"
+                  title="แผนการสอนถัดไป"
+                  aria-label="แผนการสอนถัดไป"
+                >
+                  ›
+                </button>
+              </div>
+
+              <span class="pres-divider" aria-hidden="true"></span>
+
+              <div class="pres-group pres-group--demo">
+                <button
+                  type="button"
+                  id="btn-pres-demo-prev"
+                  class="pres-icon-btn"
+                  title="สาธิตก่อนหน้า (ปุ่มลูกศรซ้าย)"
+                  aria-label="สาธิตก่อนหน้า"
+                >
+                  ◀
+                </button>
+                <button
+                  type="button"
+                  id="btn-pres-demo-next"
+                  class="presentation-bar-btn presentation-bar-btn--demo"
+                  title="เดินสไลด์สาธิตถัดไปบนแผนที่ (ปุ่มลูกศรขวา)"
+                >
+                  <span id="pres-demo-label">สาธิต 1/4</span>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                id="btn-pres-prompt"
+                class="presentation-bar-btn"
+                aria-pressed="false"
+                title="แสดงหรือซ่อนการ์ดคำถามชวนคิดหน้าชั้นเรียน (ปุ่ม Q)"
+              >
+                คำถามชวนคิด
+              </button>
+
+              <button
+                type="button"
+                id="btn-pres-text"
+                class="presentation-bar-btn presentation-bar-btn--text"
+                aria-pressed="false"
+                title="สลับขนาดตัวอักษรใหญ่สำหรับโปรเจกเตอร์"
+              >
+                ก+
+              </button>
+
               <button
                 type="button"
                 id="btn-presentation-panel"
@@ -332,18 +395,49 @@
               >
                 คู่มือครู
               </button>
+
               <button
                 type="button"
                 id="btn-exit-presentation"
                 class="presentation-exit-btn"
                 title="ออกจากโหมดนำเสนอ (ปุ่ม Esc)"
               >
-                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true">
                   <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                 </svg>
-                <span>ออกจากโหมดนำเสนอ</span>
+                <span>ออก</span>
               </button>
             </div>
+
+            <!-- Teacher Presentation Classroom Discussion & Demo Card (Toggleable) -->
+            <section
+              id="presentation-prompt-card"
+              class="presentation-prompt-card"
+              aria-label="การ์ดคำถามชวนคิดและชุดสาธิตสำหรับโปรเจกเตอร์"
+              hidden
+            >
+              <div class="pres-prompt-head">
+                <span class="pres-prompt-kicker" id="pres-prompt-counter">คำถามชวนคิด (1/3)</span>
+                <div class="pres-prompt-nav">
+                  <button type="button" id="btn-pres-q-prev" class="pres-prompt-nav-btn" aria-label="คำถามก่อนหน้า">‹</button>
+                  <button type="button" id="btn-pres-q-next" class="pres-prompt-nav-btn" aria-label="คำถามถัดไป (ปุ่ม N)">›</button>
+                  <button type="button" id="btn-pres-prompt-close" class="pres-prompt-nav-btn" aria-label="ซ่อนการ์ดคำถาม">×</button>
+                </div>
+              </div>
+              <p class="pres-prompt-question" id="pres-prompt-question"></p>
+              <div class="pres-demo-chips" id="pres-demo-chips" aria-label="ชุดสาธิตด่วนประจำแผน"></div>
+              <div class="pres-teacher-note-wrap">
+                <button
+                  type="button"
+                  id="btn-pres-toggle-note"
+                  class="pres-note-toggle"
+                  aria-expanded="false"
+                >
+                  แสดงจุดเฝ้าระวัง / แนวทางสรุปสำหรับครู
+                </button>
+                <div id="pres-teacher-note-body" class="pres-teacher-note-body" hidden></div>
+              </div>
+            </section>
 
             <!-- Top-Right Floating Controls: View Mode + Quick Geology -->
             <div class="floating-top-right">
@@ -446,6 +540,37 @@
                 <div class="pane-micro-badge pane-micro-badge--3d" id="badge-3d-ve">3D • 1.8×</div>
                 <div class="canvas-host" id="topo3d-container"></div>
                 <div class="map-loading-placeholder" id="loading-3d">กำลังเตรียมแบบจำลอง 3 มิติ...</div>
+
+                <!-- 3D On-Canvas Legend & Gesture Guide (Collapsible) -->
+                <div class="legend-3d-card" id="legend-3d-card" data-collapsed="false" aria-label="คำอธิบายสัญลักษณ์และการควบคุมแบบจำลอง 3 มิติ">
+                  <div class="legend-3d-head">
+                    <span class="legend-3d-title" id="legend-3d-title">คำอธิบาย 3 มิติ • ความสูง (ม.)</span>
+                    <button
+                      type="button"
+                      id="btn-toggle-3d-legend"
+                      class="legend-3d-toggle"
+                      aria-expanded="true"
+                      aria-label="ย่อหรือขยายคำอธิบายแผนที่ 3 มิติ"
+                      title="ย่อหรือขยายคำอธิบาย 3 มิติ"
+                    >
+                      <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+                        <path d="M4 6.5L8 10.5L12 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="legend-3d-body" id="legend-3d-body">
+                    <div id="legend-3d-scale" class="legend-3d-scale"></div>
+                    <div class="legend-3d-symbols">
+                      <span class="legend-3d-sym"><i class="sym-line sym-line--transect"></i>ตัดขวาง A–B</span>
+                      <span class="legend-3d-sym"><i class="sym-line sym-line--stream"></i>ลำน้ำ</span>
+                      <span class="legend-3d-sym"><i class="sym-line sym-line--fault"></i>รอยเลื่อน</span>
+                    </div>
+                    <div class="legend-3d-controls-tip">
+                      ลาก 1 นิ้ว/ซ้าย: หมุน • 2 นิ้ว/สกรอลล์: ซูม • แตะ: สำรวจจุด
+                    </div>
+                  </div>
+                </div>
+
                 <div class="webgl-fallback" id="webgl-fallback" hidden>
                   <p class="webgl-fallback-title">อุปกรณ์นี้ไม่รองรับการแสดงผล 3 มิติ (WebGL)</p>
                   <p class="webgl-fallback-desc">นักเรียนสามารถใช้แผนที่ภูมิประเทศและธรณีวิทยา 2 มิติ พร้อมกราฟภาพตัดขวางได้ครบทุกภารกิจ</p>
@@ -575,35 +700,50 @@
             <div id="tab-panel-layers" class="sidebar-panel">
               <section class="control-card">
                 <h2 class="section-heading">ชั้นข้อมูลภูมิประเทศ (Topography)</h2>
-
-                <label class="toggle-row">
-                  <input type="checkbox" id="toggle-contour-labels" checked />
-                  <span>แสดงตัวเลขกำกับเส้นชั้นความสูง</span>
-                </label>
-                <label class="toggle-row">
-                  <input type="checkbox" id="toggle-hydrology" checked />
-                  <span>แสดงลำน้ำและทิศทางการไหล</span>
-                </label>
-                <label class="toggle-row">
-                  <input type="checkbox" id="toggle-landforms" checked />
-                  <span>แสดงแนวสันเขา / สันปันน้ำ</span>
-                </label>
-                <label class="toggle-row">
-                  <input type="checkbox" id="toggle-landmarks" checked />
-                  <span>แสดงหมุดสถานที่สำคัญ จ.ยะลา</span>
-                </label>
+                <div class="toggle-group">
+                  <label class="toggle-row">
+                    <input type="checkbox" id="toggle-contour-labels" checked />
+                    <span>ตัวเลขกำกับเส้นชั้นความสูง</span>
+                  </label>
+                  <label class="toggle-row">
+                    <input type="checkbox" id="toggle-hydrology" checked />
+                    <span>ลำน้ำและทิศทางการไหล</span>
+                  </label>
+                  <label class="toggle-row">
+                    <input type="checkbox" id="toggle-landforms" checked />
+                    <span>แนวสันเขา / สันปันน้ำ</span>
+                  </label>
+                  <label class="toggle-row">
+                    <input type="checkbox" id="toggle-landmarks" checked />
+                    <span>หมุดสถานที่สำคัญ จ.ยะลา</span>
+                  </label>
+                </div>
               </section>
 
               <section class="control-card">
-                <h2 class="section-heading">ชั้นข้อมูลธรณีวิทยา (สสวท. หน้า 79 / ทธ.)</h2>
-                <label class="toggle-row">
-                  <input type="checkbox" id="toggle-geology" />
-                  <span>เปิดชั้นข้อมูลหน่วยหินธรณีวิทยา</span>
-                </label>
+                <h2 class="section-heading">ชั้นข้อมูลธรณีวิทยา (สสวท. หน้า 79)</h2>
+                <div class="toggle-group">
+                  <label class="toggle-row">
+                    <input type="checkbox" id="toggle-geology" />
+                    <span>ชั้นข้อมูลหน่วยหินธรณีวิทยา</span>
+                  </label>
+                  <label class="toggle-row">
+                    <input type="checkbox" id="toggle-faults" checked />
+                    <span>รอยเลื่อนและรอยคดโค้ง (Fault &amp; Fold)</span>
+                  </label>
+                  <label class="toggle-row">
+                    <input type="checkbox" id="toggle-strike-dip" />
+                    <span>แนววางตัวและมุมเอียงชั้นหิน (Strike &amp; Dip)</span>
+                  </label>
+                  <label class="toggle-row">
+                    <input type="checkbox" id="toggle-landslide-risk" />
+                    <span>แผนที่ระดับความเสี่ยงดินถล่ม</span>
+                  </label>
+                </div>
 
                 <div class="slider-block">
                   <div class="slider-header">
-                    <label for="slider-geo-opacity">ความทึบแสงชั้นหินธรณีวิทยา</label>
+                    <label for="slider-geo-opacity">ความทึบแสงชั้นหิน</label>
                     <output id="output-geo-opacity" for="slider-geo-opacity">65%</output>
                   </div>
                   <input
@@ -615,25 +755,14 @@
                     value="0.65"
                   />
                 </div>
-
-                <label class="toggle-row">
-                  <input type="checkbox" id="toggle-faults" checked />
-                  <span>แสดงรอยเลื่อนและรอยคดโค้ง (Fault &amp; Fold)</span>
-                </label>
-                <label class="toggle-row">
-                  <input type="checkbox" id="toggle-strike-dip" />
-                  <span>แสดงแนววางตัวและมุมเอียงชั้นหิน (Strike &amp; Dip)</span>
-                </label>
-                <label class="toggle-row">
-                  <input type="checkbox" id="toggle-landslide-risk" />
-                  <span>แสดงแผนที่ระดับความเสี่ยงดินถล่ม</span>
-                </label>
               </section>
 
-              <section class="control-card">
-                <h2 class="section-heading">คำอธิบายสัญลักษณ์ธรณีวิทยา</h2>
-                <div id="geo-legend-container" class="geo-legend-host"></div>
-              </section>
+              <details class="ui-disclosure" open>
+                <summary>คำอธิบายสัญลักษณ์ธรณีวิทยา (สสวท. หน้า 79)</summary>
+                <div class="ui-disclosure-body">
+                  <div id="geo-legend-container" class="geo-legend-host"></div>
+                </div>
+              </details>
             </div>
 
             <!-- Tab 2: Live Point Inspector & Measure Result -->
@@ -740,16 +869,16 @@
 
               <section class="control-card">
                 <h2 class="section-heading">การช่วยอ่านและการเชื่อมโยง</h2>
-
-                <label class="toggle-row">
-                  <input type="checkbox" id="toggle-large-text" />
-                  <span>ขยายขนาดตัวอักษรสำหรับหน้าจอห้องเรียน / โปรเจกเตอร์</span>
-                </label>
-
-                <label class="toggle-row">
-                  <input type="checkbox" id="toggle-sync-hover" checked />
-                  <span>เชื่อมโยงตำแหน่งเมาส์ระหว่างกราฟตัดขวางกับแผนที่ 2D/3D</span>
-                </label>
+                <div class="toggle-group">
+                  <label class="toggle-row">
+                    <input type="checkbox" id="toggle-large-text" />
+                    <span>ขยายขนาดตัวอักษร (ห้องเรียน / โปรเจกเตอร์)</span>
+                  </label>
+                  <label class="toggle-row">
+                    <input type="checkbox" id="toggle-sync-hover" checked />
+                    <span>เชื่อมโยงจุดชี้ระหว่างกราฟกับแผนที่ 2D/3D</span>
+                  </label>
+                </div>
               </section>
 
               <section class="control-card">
@@ -937,6 +1066,33 @@
         <footer class="dialog-footer">
           <button type="button" id="btn-confirm-cancel" class="action-btn">ยกเลิก</button>
           <button type="button" id="btn-confirm-ok" class="action-btn action-btn--danger">ยืนยัน</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- Native Modal 4: คู่มือใบกิจกรรมกระดาษ (Worksheet Guide) -->
+    <dialog id="worksheet-guide-dialog" class="app-dialog app-dialog--wide" closedby="any" aria-labelledby="worksheet-dialog-title">
+      <div class="dialog-shell">
+        <header class="dialog-header">
+          <div>
+            <h2 id="worksheet-dialog-title">คู่มือใบกิจกรรมกระดาษ</h2>
+            <p class="dialog-subtitle" id="worksheet-dialog-subtitle">
+              แนวทางอ่านค่าจากหน้าจอไปบันทึกลงใบกิจกรรมกระดาษ (แสดงเฉพาะค่าที่วัดได้จริง ไม่เฉลยคำตอบ)
+            </p>
+          </div>
+          <form method="dialog">
+            <button type="submit" class="icon-btn" aria-label="ปิดหน้าต่างคู่มือใบกิจกรรม">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </button>
+          </form>
+        </header>
+        <div class="dialog-body" id="worksheet-dialog-body"></div>
+        <footer class="dialog-footer">
+          <form method="dialog">
+            <button type="submit" class="action-btn action-btn--primary">กลับไปสำรวจแผนที่</button>
+          </form>
         </footer>
       </div>
     </dialog>
